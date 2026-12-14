@@ -364,8 +364,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: cc8603e543a8973d448a9ccce058be505666b076
-      resolved-ref: cc8603e543a8973d448a9ccce058be505666b076
+      ref: "039cb6e9a5da306179f33ac32e09c3d5cd1ad4cb"
+      resolved-ref: "039cb6e9a5da306179f33ac32e09c3d5cd1ad4cb"
       url: "https://github.com/srad/gallerynet_client_core.git"
     source: git
     version: "0.1.0"

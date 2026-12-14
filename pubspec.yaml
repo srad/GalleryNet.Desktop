@@ -47,7 +47,7 @@ dependencies:
   gallerynet_client_core:
     git:
       url: https://github.com/srad/gallerynet_client_core.git
-      ref: cc8603e543a8973d448a9ccce058be505666b076
+      ref: 039cb6e9a5da306179f33ac32e09c3d5cd1ad4cb
 
   # Local store. Native SQLite comes from `sqlite3` v3 build hooks via
   # drift_flutter — NOT from sqlite3_flutter_libs, which is a no-op shim now.
