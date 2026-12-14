@@ -18,8 +18,10 @@ the way they are.
 ## Getting started
 
 This app depends on the shared engine package `gallerynet_client_core`, which lives in its own
-repository. `pubspec.yaml` declares it by version but a `dependency_overrides` entry points at
-`../gallerynet_client_core`, so the sibling checkout is what actually builds:
+repository. `pubspec.yaml` pins it to a commit of that public repo, so this repo resolves on its
+own. To develop both together, clone the package next to it and create the gitignored
+`pubspec_overrides.yaml` (the exact content is in the comment on that dependency in
+`pubspec.yaml`), which points pub at `../gallerynet_client_core`:
 
 ```
 src/
@@ -36,8 +38,8 @@ flutter pub get
 flutter run -d windows
 ```
 
-Cloning this repo on its own will not resolve. The override is dropped for release builds, once the
-package is published.
+Without `pubspec_overrides.yaml` the pinned commit is used. Bump its `ref` (after pushing the
+package) when the app needs newer engine code.
 
 ## Commands
 

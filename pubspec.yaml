@@ -33,10 +33,21 @@ dependencies:
 
   cupertino_icons: ^2.0.0
 
-  # The shared sync engine, API client and local store. Consumed by version;
-  # the override below keeps the inner loop fast while both move together.
-  # Drop the override for release builds.
-  gallerynet_client_core: ^0.1.0
+  # The shared sync engine, API client and local store, pinned to a commit of
+  # the public repo so a fresh clone resolves on its own. For local development
+  # against the sibling checkout, create the gitignored `pubspec_overrides.yaml`:
+  #
+  #     dependency_overrides:
+  #       gallerynet_client_core:
+  #         path: ../gallerynet_client_core
+  #
+  # Bump `ref` whenever the app needs a newer package commit (push it first).
+  # `pubspec.lock` records whichever source last resolved, so a clone without
+  # the overrides file rewrites the lock on its first `pub get` - harmless.
+  gallerynet_client_core:
+    git:
+      url: https://github.com/srad/gallerynet_client_core.git
+      ref: 30fccad244a0556413abc4b5b2d0ad86a3ae06e9
 
   # Local store. Native SQLite comes from `sqlite3` v3 build hooks via
   # drift_flutter — NOT from sqlite3_flutter_libs, which is a no-op shim now.
@@ -65,10 +76,6 @@ dev_dependencies:
     sdk: flutter
   drift_dev: ^2.20.0
   build_runner: ^2.4.13
-
-dependency_overrides:
-  gallerynet_client_core:
-    path: ../gallerynet_client_core
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

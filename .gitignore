@@ -41,6 +41,10 @@ windows/flutter/ephemeral/
 # application, so a reproducible build is worth more than resolving fresh;
 # gallerynet_client_core, being a library, does the opposite.
 
+# Local path override onto the sibling gallerynet_client_core checkout; see the
+# comment on that dependency in pubspec.yaml.
+/pubspec_overrides.yaml
+
 # OS
 Thumbs.db
 Desktop.ini

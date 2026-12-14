@@ -9,8 +9,9 @@ code.
 
 ## The engine is in another repository
 
-This app is a shell around `gallerynet_client_core` (sibling checkout, consumed through a
-`dependency_overrides` path entry). Sync, API, models and the local store live there, **not here**.
+This app is a shell around `gallerynet_client_core`: `pubspec.yaml` pins a commit of the public
+repo, and a gitignored `pubspec_overrides.yaml` points it at the sibling checkout for local work.
+Sync, API, models and the local store live there, **not here**.
 
 - A change to sync behaviour almost always belongs in the package, not in this repo.
 - The package is also consumed by the GalleryNet mobile app, so a change there can break mobile.
