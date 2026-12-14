@@ -46,12 +46,19 @@ no path, so the mirrored tree is currently **synthesised** (`Photos/<yyyy>/<yyyy
 collisions disambiguated by a `media_id` suffix so two clients agree byte for byte. Local moves
 therefore have no server meaning and get reconciled back; local *deletes* map to `media_trash`.
 
-[!] **That constraint is expected to be removed rather than worked around.** The server-side fix -
-`media.folder_path` plus a unique `(user_id, folder_path, original_filename)` - is tracked as
-**"Media file identity and location (server)"** in `GalleryNet/ROADMAP.md`, and it **blocks phase
-4**. Once it lands, the whole synthesis layer here is deleted and the mirror becomes a 1:1 rendering
-of a server-owned tree. The synthesis stays as the phase-1 fallback and the backfill default, not as
-the destination.
+[!] **That constraint is expected to be removed rather than worked around.** The server-side fix is
+the **"Media location milestone"** in `GalleryNet/ROADMAP.md`, specified in
+`GalleryNet/docs/MEDIA_LOCATION.md` (2026-12-14; beads epic `GalleryNet-jl7`, this repo's slice is
+S3, `GalleryNet-jl7.3`), and it **blocks phase 4**. Media get a `folder_path` and a mutable leaf
+name. The server is the arbiter of names: it sanitises with these Windows rules, ported to Rust as
+the single implementation, and suffixes collisions case-insensitively as `name (n).ext`. It always
+reports the final location (`media.moved` event), so the client adopts the server's answer. Local
+renames and folder renames become the `media_move` / `media_move_dir` commands; a move to the
+current location is a no-op, which stops a rename echoing back. Once it lands, the whole synthesis
+layer here is deleted and the mirror becomes a 1:1 rendering of a server-owned tree. The synthesis
+stays only as the phase-1 fallback. **It is not the backfill default:** the server's default is
+`<yyyy>/<yyyy-MM>/<name>` with the name unchanged, deliberately without the `<yyyy-MM-dd>_` prefix
+(server suffixing provides the uniqueness the prefix was for).
 
 *Linux is the weaker platform, twice over* - `Directory.watch(recursive: true)` is unsupported there
 (inotify), so a Linux build needs `package:watcher` and an `fs.inotify.max_user_watches` budget; and
@@ -116,9 +123,11 @@ Phases were **renumbered on 2026-08-07 so that phase order == execution order.**
   "user deletes a file -> `media_trash`" half has nothing to watch. The "user drops a *new* file in
   -> upload" half does work against an empty tree and can be pulled forward if a usable upload path
   is wanted sooner.
-  [!] **Must not start before the server location model lands** (*Media file identity and location*
-  in `GalleryNet/ROADMAP.md`), or it will be built against synthesised paths that then need
-  migrating.
+  [!] **Must not start before the server location model lands** (*Media location milestone* in
+  `GalleryNet/ROADMAP.md`, slices S1 server and S2 client-core of
+  `GalleryNet/docs/MEDIA_LOCATION.md`), or it will be built against synthesised paths that then need
+  migrating. Phase 3 should wait for it too, since the path scheme is a one-way door once files
+  are on disk.
 
 - [ ] **Phase 5 - Linux.** Add the `linux` build target, swap the watcher, and replace the FUSE
   dummy with a real mount. Kept as its own phase so a Windows release never waits on it.
